@@ -1,0 +1,6 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+data/
+.DS_Store
+resultados_tesis/

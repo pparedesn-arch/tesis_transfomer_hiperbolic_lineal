@@ -1,0 +1,59 @@
+% Tablas generadas automáticamente desde Google Colab T4
+% Experimento 1: Distorsión geodésica
+\begin{tabular}{llrrrrr}
+\toprule
+dataset & model & d & c & mean_epoch_s & peak_vram_mb & distortion_avg \\
+\midrule
+Cayley(b=3,k=4) & Euc-Standard & 128 & 0.0000 & 0.0155 & 47.9238 & 0.1082 \\
+Cayley(b=3,k=4) & Euc-Standard & 256 & 0.0000 & 0.0148 & 90.4604 & 0.0707 \\
+Cayley(b=3,k=4) & Hyp-Linear & 8 & 0.1000 & 0.0907 & 52.0581 & 0.0634 \\
+Cayley(b=3,k=4) & Hyp-Linear & 16 & 0.1000 & 0.0857 & 54.7524 & 0.0421 \\
+Cayley(b=3,k=5) & Euc-Standard & 128 & 0.0000 & 0.0159 & 70.9712 & 0.1518 \\
+Cayley(b=3,k=5) & Euc-Standard & 256 & 0.0000 & 0.0153 & 127.6035 & 0.0994 \\
+Cayley(b=3,k=5) & Hyp-Linear & 8 & 0.1000 & 0.0870 & 55.3975 & 0.1312 \\
+Cayley(b=3,k=5) & Hyp-Linear & 16 & 0.1000 & 0.0855 & 60.0518 & 0.0554 \\
+WordNet-Mammals(N=1170) & Euc-Standard & 128 & 0.0000 & 0.0179 & 206.9785 & 0.2059 \\
+WordNet-Mammals(N=1170) & Euc-Standard & 256 & 0.0000 & 0.0205 & 263.4263 & 0.1083 \\
+WordNet-Mammals(N=1170) & Hyp-Linear & 8 & 0.1000 & 0.0923 & 63.8921 & 0.1470 \\
+WordNet-Mammals(N=1170) & Hyp-Linear & 16 & 0.1000 & 0.0862 & 72.5786 & 0.0788 \\
+\bottomrule
+\end{tabular}
+
+
+% Experimento 2: Clasificación de nodos
+\begin{tabular}{llrlrrrr}
+\toprule
+dataset & model & d & status & test_macro_f1 & test_micro_f1 & mean_epoch_s & peak_vram_mb \\
+\midrule
+CiteSeer & Euc-Standard & 512 & OK & 72.9928 & 76.2763 & 0.2166 & 2443.3018 \\
+CiteSeer & Hyp-Linear & 32 & OK & 72.9720 & 76.7267 & 0.1434 & 399.3721 \\
+Cora & Euc-Standard & 512 & OK & 88.5308 & 89.1144 & 0.1423 & 1684.1602 \\
+Cora & Hyp-Linear & 32 & OK & 82.3857 & 84.3173 & 0.1385 & 299.1113 \\
+PubMed & Euc-Standard & 512 & OOM & NaN & NaN & NaN & NaN \\
+PubMed & Hyp-Linear & 32 & OK & 86.1213 & 86.2576 & 0.1417 & 759.8340 \\
+\bottomrule
+\end{tabular}
+
+
+% Experimento 3: Escalabilidad
+\begin{tabular}{rlrlrr}
+\toprule
+N & config & d & status & fwd_bwd_ms & peak_vram_mb \\
+\midrule
+500 & Euc-Standard (d=512, O(N^2)) & 512 & OK & 16.9100 & 201.5410 \\
+500 & Hyp-Linear   (d=512, O(N)) & 512 & OK & 155.2313 & 358.1147 \\
+500 & Hyp-Linear   (d=32,  O(N)) & 32 & OK & 89.9590 & 84.3672 \\
+1000 & Euc-Standard (d=512, O(N^2)) & 512 & OK & 34.4828 & 384.2051 \\
+1000 & Hyp-Linear   (d=512, O(N)) & 512 & OK & 120.5309 & 627.5908 \\
+1000 & Hyp-Linear   (d=32,  O(N)) & 32 & OK & 90.6219 & 102.2129 \\
+2500 & Euc-Standard (d=512, O(N^2)) & 512 & OK & 134.9786 & 1404.1826 \\
+2500 & Hyp-Linear   (d=512, O(N)) & 512 & OK & 161.0858 & 1409.8325 \\
+2500 & Hyp-Linear   (d=32,  O(N)) & 32 & OK & 97.3308 & 157.2915 \\
+5000 & Euc-Standard (d=512, O(N^2)) & 512 & OK & 464.1727 & 4745.9307 \\
+5000 & Hyp-Linear   (d=512, O(N)) & 512 & OK & 303.9245 & 2710.6055 \\
+5000 & Hyp-Linear   (d=32,  O(N)) & 32 & OK & 98.6644 & 247.6123 \\
+10000 & Euc-Standard (d=512, O(N^2)) & 512 & OOM & NaN & NaN \\
+10000 & Hyp-Linear   (d=512, O(N)) & 512 & OK & 593.7817 & 5355.7334 \\
+10000 & Hyp-Linear   (d=32,  O(N)) & 32 & OK & 94.0368 & 433.6826 \\
+\bottomrule
+\end{tabular}
